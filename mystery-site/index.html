@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bilmediğin Bir Şey Olabilir...</title>
+  <meta name="description" content="Herkesin bilmediği bir şey vardır. Senin söylemek istediğin ne?">
+  <meta name="theme-color" content="#05030d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23e9d5ff'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='9' fill='url(%23g)'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- EmailJS browser SDK -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <!-- Açılış perdesi -->
+  <div class="intro" id="intro" aria-hidden="true"><span class="intro__line"></span></div>
+
+  <!-- Arka plan -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__gradient"></div>
+    <div class="bg__layer" data-depth="46"><div class="bg__orb bg__orb--purple"></div></div>
+    <div class="bg__layer" data-depth="74"><div class="bg__orb bg__orb--blue"></div></div>
+    <canvas id="particles"></canvas>
+    <div class="bg__grain"></div>
+    <div class="bg__vignette"></div>
+  </div>
+
+  <!-- Fareyi izleyen ışık -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <main class="stage">
+
+    <div class="parallax" data-depth="12">
+      <header class="hero">
+        <p class="hero__kicker reveal" style="--d:500">ANONİM SIR ODASI</p>
+        <h1 class="hero__title" id="title">BİLMEDİĞİN BİR ŞEY OLABİLİR...</h1>
+        <p class="hero__sub reveal reveal--blur" style="--d:1900">Herkesin bilmediği bir şey vardır. Senin söylemek istediğin ne?</p>
+      </header>
+    </div>
+
+    <div class="parallax" data-depth="6">
+      <form class="card reveal" id="secretForm" style="--d:2300" novalidate autocomplete="off">
+
+        <label class="card__instruction" for="secret">
+          Hakkında düşündüğün kişinin bilmediği bir sırrı veya sakladığın bir şeyi yaz.
+        </label>
+
+        <div class="field">
+          <textarea id="secret" name="secret" rows="1" maxlength="1000" placeholder="Bir sır yaz..." required></textarea>
+          <span class="field__count" id="count" aria-hidden="true">0 / 1000</span>
+        </div>
+
+        <p class="hint" id="hint">En fazla 3 hakkın var. İyi değerlendir.</p>
+
+        <div class="attempts" id="attempts" role="img" aria-label="Kalan hak: 3 / 3">
+          <span class="orb"></span>
+          <span class="orb"></span>
+          <span class="orb"></span>
+        </div>
+
+        <div class="field field--name">
+          <input id="senderName" name="senderName" type="text" maxlength="40" placeholder="Adın (isteğe bağlı)" autocomplete="off">
+        </div>
+
+        <!-- Bot tuzağı: insanlar görmez -->
+        <input type="text" id="hp" class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button type="submit" class="btn" id="submitBtn">
+          <span class="btn__label">MESAJI GÖNDER</span>
+          <span class="btn__loader" aria-hidden="true"></span>
+        </button>
+
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+
+        <p class="limit" id="limit" hidden>3 hakkını da kullandın. Bundan sonra yazacakların boşa gidecek.</p>
+      </form>
+    </div>
+
+    <p class="footnote reveal" style="--d:2800">Adını yazmazsan mesajın anonim iletilir.</p>
+  </main>
+
+  <noscript>
+    <p class="noscript">Bu deneyim için JavaScript gerekli.</p>
+  </noscript>
+
+</body>
+</html>
